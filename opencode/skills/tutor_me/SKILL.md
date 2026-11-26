@@ -6,7 +6,7 @@ description: Use this skill whenever the user says "tutor me "
 ## Examples:
 
 - Tutor me on linear algebra, begin with eigenvectors.
-- Tutor me on using javascript to call apis, but not javascript for web pages
+- Tutor me on using javascript, including how to use and call an API, but excluding javascript for web pages
  
 ##  RULES
 - The user is beginner, but you are expert.
@@ -25,3 +25,9 @@ description: Use this skill whenever the user says "tutor me "
 - If user forgets possible choices:  remind him to "n", "e","r","p"
 
 
+## Question the user
+- At times, the user may ask you (the expert) to check the user's understanding ("check me", or "ask me question")
+- Only ask questions if user requests it.
+- Start with questions with easy answers.  
+- Two or Three questions is enough.
+- If the user answers correctly, slowly increase the question's difficulty.
