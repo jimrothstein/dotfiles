@@ -17,6 +17,8 @@
 - 2026-08-25: ULTIMATE GOAL set by user: connect opencode to Gmail so opencode can help sort/label/organize emails. Gmail work will live in THIS folder (`~/code/mcp_project`) and use THIS memory file.
   - Existing asset: a Gmail MCP server already exists at `/home/jim/code/python_project/gmail-mcp/server.py` and is registered as `gmail-organizer` in `~/dotfiles/opencode/opencode.jsonc`. Decide whether to move/reuse it here or build fresh.
 - 2026-08-25: User prefers gmail-mcp live in `~/code/mcp_project`; discussion of the move/reuse planned for next session.
+- 2026-12-02: Started tutorial path #3 (remote MCP server) with `deepwiki-mcp/deepwiki-mcp2.py` (mcp 2.3.0 `Client` API, Python 3.13.5 venv). Fixed `RuntimeError: asyncio.run() cannot be called from a running event loop` — module-level `asyncio.run(main())` run inside an IPython/kernel loop. Now guarded by `if __name__ == "__main__":`; interactive use is `await main()`. Added `read_timeout_seconds=30` and clean `MCPError`/`OSError` handling. Verified: script exits 0 with 3 tools (`ask_wiki_question`, `read_wiki_contents`, `read_wiki_structure`); `await main()` works under a live loop. Committed/pushed to jimrothstein/mcp_project.
+  - Note: `deepwiki-mcp.py` is the v1-style equivalent (`ClientSession` + `streamable_http_client`) kept for comparison.
 
 ## NEXT STEPS
 - User reviewing candidate directions offline; pick one next session:
