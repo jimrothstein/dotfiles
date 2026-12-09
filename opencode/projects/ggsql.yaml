@@ -1,0 +1,105 @@
+name: ggsql
+
+goal: >
+  Install and run the Posit package `ggsql` (Jupyter kernel plus optional
+  Positron/Quarto tooling) in ~/code/python_project/ggsql.
+
+project_root: ~/code/python_project/ggsql
+memory_file: ~/dotfiles/opencode/projects/ggsql.yaml
+format_note: >
+  User requested YAML instead of the default project.md / markdown memory file.
+  Symlinked as <project_root>/project.yaml.
+
+project_summary:
+  - date: 2026-12-08
+    entries:
+      - Diagnosed the original error "Failed to execute 'jupyter kernelspec
+        install'. Is Jupyter installed?" — project dir was empty, `.venv`
+        missing, no `jupyter` on PATH.
+      - Created `.venv` with `uv venv` (CPython 3.14.3).
+      - Installed `jupyter` and `ggsql-jupyter` 0.6.0 with `uv pip install`.
+      - Registered the kernel with `uv run ggsql-jupyter --install` (user
+        scope: ~/.local/share/jupyter/kernels/ggsql). Verified with
+        `uv run jupyter kernelspec list` (exit 0; python3 + ggsql listed).
+      - Audited all requirements for the goal against the Posit docs
+        (ggsql.org installation + Jupyter & Quarto pages).
+      - Found `110_ggsql_basic.py` (2-line ggsql snippet) still points at the
+        placeholder DB `sqlite:///path/to/bikeshare.sqlite`; DB not found.
+      - Found /usr/bin/ggsql unusable: requires GLIBC_2.43, system has 2.41.
+
+environment:
+  os_glibc: 2.41 (Debian 13)
+  uv: 0.10.5 (/home/jim/.local/bin/uv)
+  venv: ~/code/python_project/ggsql/.venv
+  python_in_venv: CPython 3.14.3
+  ggsql_jupyter: 0.6.0
+  ggsql_kernelspec: /home/jim/.local/share/jupyter/kernels/ggsql
+  positron: 2026.11.1 build 4
+  positron_ggsql_extension: ~/.positron/extensions/ggsql.ggsql-0.6.0-linux-x64
+  quarto: 1.10.18
+  cargo: 1.85.1
+  rustc: 1.85.1
+  node: 20.19.2
+  npm: 9.2.0
+
+requirements_present:
+  - uv 0.10.5
+  - python3 + .venv (CPython 3.14.3)
+  - jupyter (inside .venv)
+  - ggsql-jupyter 0.6.0
+  - ggsql kernelspec registered (user scope)
+  - Positron 2026.11.1 with ggsql extension 0.6.0
+  - Quarto 1.10.18
+  - cargo/rustc 1.85.1 (alternative install route)
+  - node 20 / npm 9 (optional wasm)
+  - python sqlite3 module 3.46.1
+  - duckdb — not needed; the kernel embeds DuckDB
+
+requirements_missing:
+  - item: ggsql CLI
+    status: broken
+    detail: /usr/bin/ggsql exists (dpkg-owned) but `ggsql --version` fails with
+      libm.so.6: version `GLIBC_2.43' not found. System glibc is 2.41.
+      Effectively unusable on this machine.
+  - item: bikeshare.sqlite
+    status: missing
+    detail: Not found under ~ (maxdepth 5). Needed for 110_ggsql_basic.py.
+  - item: sqlite3 CLI
+    status: missing
+    detail: Optional; Python sqlite3 module works.
+  - item: VS Code (code)
+    status: missing
+    detail: Optional; Positron is the installed IDE.
+
+key_files:
+  - ~/code/python_project/ggsql/110_ggsql_basic.py
+  - ~/code/python_project/ggsql/.venv
+  - ~/.local/share/jupyter/kernels/ggsql/kernel.json
+
+key_commands:
+  create_env: uv venv
+  install: uv pip install jupyter ggsql-jupyter
+  register_kernel: uv run ggsql-jupyter --install
+  verify_kernels: uv run jupyter kernelspec list
+  run_notebook: uv run jupyter notebook
+
+source_docs:
+  - https://ggsql.org/get_started/installation.html
+  - https://ggsql.org/get_started/tooling/jupyter-quarto.html
+  - https://juliasilge.github.io/posit-conf-2026-sql-in-positron/
+
+next_steps:
+  - Fix the ggsql CLI: either use the working binary bundled in the
+    ggsql-jupyter wheel, or install via `cargo install ggsql-cli`.
+  - Obtain/locate bikeshare.sqlite and update the `-- @connect:` line in
+    110_ggsql_basic.py to the real path.
+  - Smoke test the ggsql kernel end-to-end (run a query, confirm inline
+    result) in Positron SQL console or Jupyter.
+  - Decide where to run: Positron SQL console vs Jupyter/Quarto.
+
+todo:
+  - "[ ] Verify which ggsql CLI binary in the ggsql-jupyter wheel/dist works"
+  - "[ ] Find or download bikeshare.sqlite"
+  - "[ ] Optional: install sqlite3 CLI"
+  - "[ ] Optional: install Quarto ggsql support verification"
+  - "[ ] Re-run requirement audit after CLI fix"
