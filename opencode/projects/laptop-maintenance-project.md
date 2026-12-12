@@ -18,6 +18,9 @@ movement, no stuck cursor, minimal permanent workarounds and each one documented
 - 2026-12-11: Rebooted. Mouse and trackpad good, touchscreen disabled — confirmed persistent:
   no ELAN/SYNA input devices in the current boot's `~/.local/share/xorg/Xorg.0.log`.
   Touchscreen disable is accepted as permanent (panel is not used on this machine).
+- 2026-12-11: Project memory consolidated: this file is now the project's memory file and
+  `~/project.md` is a symlink to it, per the global rule that memory files live under
+  `~/dotfiles/opencode/projects/`.
 
 ## CURRENT STATE
 
@@ -33,7 +36,6 @@ Neither rule needs them.
 
 - [ ] Confirm stability over a suspend/resume cycle (suspend/resume is the likely trigger for
       the stale i2c-hid contact state).
-- [ ] Decide whether `~/project.md` (currently the project-memory skill's own memory) should be
       the home-directory link for this project instead.
 
 ## TODO

@@ -1,5 +1,5 @@
 ---
-name: project-memory
+name: project-memory-skill
 description: Project memory that records every decision and path a project takes in a per-project project.md file. Use this skill whenever the user mentions project memory, project history, "project.md", "what have we decided", "remind me what we did", or at the start of a new session to load a project's history. Also use it whenever a significant decision is made or a new path is chosen during any session so the decision gets recorded.
 ---
 
