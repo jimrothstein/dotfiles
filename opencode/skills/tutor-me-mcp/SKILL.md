@@ -16,7 +16,7 @@ Apply the `tutor_me` skill (`~/dotfiles/opencode/skills/tutor_me/SKILL.md`) for 
 
 Ask/answer these clearly, one chunk at a time:
 
-1. **MCP server** — who wrote it: user code, an imported module, or third-party (e.g. Google)?
+1. **MCP server** — who implemented the server framework: user code, an imported module/library, or third-party (e.g. Google)? User code usually only invokes/configures the framework and registers handlers. Name the framework/library and where its source lives.
 2. **MCP client** — who wrote it: user code, opencode, MCP Inspector, or another host/client?
 3. **LLM** — which model is in use?
 4. **Agent** — if an agent runs the loop, who wrote that code and where does the loop live? Or is the prompt hard-coded in user code?
@@ -27,7 +27,7 @@ Ask/answer these clearly, one chunk at a time:
 ## Framework attribution
 
 - Identify which library/framework supplies the server framework for this project (it varies by project) and where its installed source lives.
-- State that the framework is library code, not project code; the project only configures/instantiates it and registers handlers.
+- State that the framework is implemented in library/SDK code, not project code; the project only invokes/configures/instantiates it and registers handlers.
 - Point to the exact line that instantiates the server framework.
 
 ## Flow
