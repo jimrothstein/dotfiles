@@ -21,7 +21,14 @@
   - Note: `deepwiki-mcp.py` is the v1-style equivalent (`ClientSession` + `streamable_http_client`) kept for comparison.
   - 2026-12-02 (follow-up): the `if __name__ == "__main__"` guard alone did NOT fix the Interactive Window — `%run` sets `__name__ == "__main__"` inside the kernel, where a loop is already running. Fix: `_run(coro)` helper → plain `asyncio.run` when no loop, else `nest_asyncio2.apply()` (ships with ipykernel; ipykernel uses it for its Tk loop) then `asyncio.run`. Verified: terminal, `ipython -c '%run'`, and a kernel simulator (`run_forever` + `runpy.run_path`) all print 3 tools, exit 0; guard-only version reproduces the exact RuntimeError in the simulator. Lesson: in Jupyter, "is a loop running?", not `__name__`, distinguishes the cases.
 
+- 2026-12-11: `simple_mcp/server.py` on mcp 2.1.0. `FastMCP` was renamed to `MCPServer` in mcp 2.x; `mcp/server/fastmcp.py` now raises `ModuleNotFoundError` (import path is `from mcp.server import MCPServer`). Only `mcp.server` exports `MCPServer`, `Server`, `CacheHint`, `ServerRequestContext`.
+- 2026-12-11: `mcp dev` failed with `sh: 1: inspector: not found` + "Dev server failed". Root cause: stale npx cache (`~/.npm/_npx/5a9d879542beca3a`, Inspector 2.3.0, bin `mcp-inspector` only) reused for the plain package name, while Inspector 2.19.0 added bin `inspector`. Fix: `rm -rf ~/.npm/_npx/5a9d879542beca3a`; `npx @modelcontextprotocol/inspector --version` → 2.19.0. Node v20 `EBADENGINE` warnings are harmless. `mcp dev` then serves `127.0.0.1:6274` with `MCP_INSPECTOR_API_TOKEN`.
+- 2026-12-11: Added `simple_mcp/client.py` (mcp 2.x `Client` + `StdioServerParameters`, launches `server.py` with `sys.executable`). Verified: lists `add`, `call_tool("add",{a:1,b:2})` → `{'result': 3}`.
+- 2026-12-11: Concept confirmed with user: the chat LLM can only call tools of MCP servers registered in `~/dotfiles/opencode/opencode.jsonc`; `simple_mcp` is NOT registered, so the model cannot call `add` even though `client.py` can.
+
 ## NEXT STEPS
+- Next session: review the concepts with the user — what is the client, the tool, the server, the host/how the LLM gets tools.
+- Decide whether to register `simple_mcp` in `~/dotfiles/opencode/opencode.jsonc` so opencode itself can call `add`.
 - User reviewing candidate directions offline; pick one next session:
   1. Study examples at https://github.com/modelcontextprotocol/servers
   2. Build my own MCP server
