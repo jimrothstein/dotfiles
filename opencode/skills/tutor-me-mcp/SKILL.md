@@ -16,19 +16,20 @@ Apply the `tutor_me` skill (`~/dotfiles/opencode/skills/tutor_me/SKILL.md`) for 
 
 Ask/answer these clearly, one chunk at a time:
 
-1. **MCP server** — who implemented the server framework: user code, an imported module/library, or third-party (e.g. Google)? User code usually only invokes/configures the framework and registers handlers. Name the framework/library and where its source lives.
-2. **MCP client** — who wrote it: user code, opencode, MCP Inspector, or another host/client?
+1. **MCP server** — who implemented the server framework (user code, an imported module/library, or third-party)? Whose code merely starts/invokes/configures it? Name the framework/library and where its source lives.
+2. **MCP client** — who implemented the client framework (user code, opencode, MCP Inspector, another host/client)? Whose code merely starts/invokes/configures it? Name the client library/host and where its source lives.
 3. **LLM** — which model is in use?
 4. **Agent** — if an agent runs the loop, who wrote that code and where does the loop live? Or is the prompt hard-coded in user code?
 5. **Transport / protocol** — how they connect (e.g. stdio, Streamable HTTP, in-memory `Client` for tests) and protocol version.
 6. **Registration / startup** — where the server is configured (e.g. `opencode.jsonc` MCP entry, command/args/env) and who starts the process.
 7. **Surfaces** — which MCP primitives are exposed and used: tools, resources, prompts.
 
-## Framework attribution
+## Attribution for every piece
 
-- Identify which library/framework supplies the server framework for this project (it varies by project) and where its installed source lives.
-- State that the framework is implemented in library/SDK code, not project code; the project only invokes/configures/instantiates it and registers handlers.
-- Point to the exact line that instantiates the server framework.
+- For each piece (server framework, client framework, MCP Inspector/host, etc.), clearly separate **who implemented the underlying code** from **whose code merely starts/invokes/configures it**.
+- Identify which library/framework supplies each piece for this project (it varies by project) and where its installed source lives.
+- State that framework code is implemented in library/SDK code, not project code; project code only invokes/configures/instantiates it and registers handlers.
+- Point to the exact project line that imports, instantiates, or starts each piece.
 
 ## Flow
 
