@@ -24,6 +24,12 @@ Ask/answer these clearly, one chunk at a time:
 6. **Registration / startup** — where the server is configured (e.g. `opencode.jsonc` MCP entry, command/args/env) and who starts the process.
 7. **Surfaces** — which MCP primitives are exposed and used: tools, resources, prompts.
 
+## Framework attribution
+
+- Identify which library/framework supplies the server framework for this project (it varies by project) and where its installed source lives.
+- State that the framework is library code, not project code; the project only configures/instantiates it and registers handlers.
+- Point to the exact line that instantiates the server framework.
+
 ## Flow
 
 Trace one user query end-to-end:
