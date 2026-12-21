@@ -1,6 +1,7 @@
 # mcp_project
 
 ## Project Summary
+- 2026-12-20: Added `example01/` and `example02/` (copies of `client.py`, `server.py`); no per-folder project/venv — both reuse root uv env via `uv run`.
 - Simple MCP server demo (`server.py`) using the `mcp` SDK's `MCPServer` class: one tool (`add`), one resource (`greeting://{name}`), one prompt (`summarize`).
 
 ## NEXT STEPS
