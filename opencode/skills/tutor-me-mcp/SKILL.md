@@ -1,6 +1,6 @@
 ---
 name: tutor-me-mcp
-description: Tutor the user on the architecture and data flow of Model Context Protocol (MCP) applications whenever the user says "tutor me" and the topic involves MCP, an MCP server, an MCP client, or an MCP project. Follows the tutor_me skill's chunking and step-by-step rules with an MCP-specific architecture checklist.
+description: Tutor the user on the architecture and data flow of Model Context Protocol (MCP) applications whenever the user says "tutor me" (or tutor_me, tutor-me, explain) and the topic involves MCP, an MCP server, an MCP client, or an MCP project. Follows the tutor_me skill's chunking and step-by-step rules with an MCP-specific architecture checklist.
 ---
 
 # Tutor Me: MCP
@@ -10,9 +10,11 @@ Apply the `tutor_me` skill (`~/dotfiles/opencode/skills/tutor_me/SKILL.md`) for 
 ## Reference
 
 - Code, definitions, and links must match the official MCP Python SDK v2 docs: https://py.sdk.modelcontextprotocol.io/get-started/
-- Before stating API details, versions, or defaults, check current docs (Context7 or the page above); do not guess.
+- Before stating API details, versions, or defaults, you must check current docs (Context7 or the page above); do not guess.
 
 ## For each project, map the architecture
+When referring to code, be very clear when the code comes from a module (or package or imported or dependency or implemented in) and the user's own code on this machine that we are actively reviewing now.
+Example:  lines 12-14 config and launch the Server, but the Server was implemented in XX dependency or package.  See line YY for the import statement.
 
 Ask/answer these clearly, one chunk at a time:
 

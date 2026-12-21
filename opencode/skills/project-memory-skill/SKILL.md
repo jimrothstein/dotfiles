@@ -5,20 +5,12 @@ description: Project memory that records every decision and path a project takes
 
 # Project Memory
 
-Each project keeps a living `project.md` file in the project's root directory (the current working directory). This file is the project's memory: it records every decision and every path the project takes, so that any future session — for you or a human — can pick up exactly where things left off without re-deriving context.
+Each project keeps a living `project.md` file in the project's root directory (the current working directory). 
+
+For each session,  record the date, followed by what was accomplished (added code to do xxxx, added error-checking,  tested function X, no important accomplishments today).  This must be terse.  Use bullet points, not sentences.  No more than 3 bullet points.
 
 ## When to record
 
-Record a decision whenever a significant choice is made or a path is chosen:
-
-- A direction is selected (architecture, library, approach, layout, naming scheme)
-- A feature is planned, started, or completed
-- A design or API is settled
-- A tool, dependency, or convention is adopted
-- The user states a preference or requirement
-- The project enters a new phase or milestone
-
-Record decisions as they happen during the session — don't wait for the session to end. Also do a quick final pass at the end of the session to make sure nothing significant was missed.
 
 **Do NOT record paths that failed.** The file is a record of where the project is going, not where it has been. If something was tried and abandoned, that is not memory worth keeping — leaving it out keeps the file lean and the history trustworthy. (If a failed path is later relevant, the decision that replaced it will carry the context.)
 
