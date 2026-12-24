@@ -18,6 +18,7 @@ Notes MCP server built with the official `mcp` SDK (`MCPServer`).
 - 2026-09-25: Recreated two files that were missing from the working tree (project could not start at all): `notes.json` (3 seed notes: welcome, mcp, run-command) and `src/notes_mcp/__init__.py` (`from notes_mcp.main import main`) — the build failed with `Expected a Python module at: src/notes_mcp/__init__.py`.
 - 2026-09-25: Confirmed the run command: `uv run --directory ~/code/mcp_project/notes-mcp python server.py` (matches the `notes` server entry in `~/dotfiles/opencode/opencode.jsonc`). `mcp dev server.py` remains useful for interactive debugging.
 - 2026-09-25: Restored `project.md` symlink in project root -> `~/dotfiles/opencode/projects/notes-mcp.md`.
+- 2026-12-22: Added `storage_size` MCP tool in `src/notes_mcp/server.py` — returns total root-filesystem capacity via `shutil.disk_usage("/").total` in human-readable form (verified via stdio client: `27.3 GB`, matching `df -h /` ~28G). Also fixed broken `.venv` shebang (`rm -rf .venv && uv sync`) so MCP Inspector (`uv run mcp dev src/notes_mcp/server.py`) works.
 
 ## NEXT STEPS
 - Add and test RAG (`rag.py`: `retrieve(query, top_k)` for `search_docs`; embeddings + vector store TBD).

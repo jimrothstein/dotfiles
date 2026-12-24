@@ -2,90 +2,94 @@
   "$schema": "https://opencode.ai/config.json",
   // "auto" = install updates automatically when a new version is available
   "update": "auto",
-  "permission": {
+    "permissions": {
     "external_directory": { "*": "ask", "~/dotfiles/**": "allow" }
   },
-  "plugin": [
+  "plugins": [
     "@tarquinen/opencode-dcp@latest"
   ],
   "mcp": {
-    "context7": {
-      "type": "remote",
-      "enabled": true,
-      "url": "https://mcp.context7.com/mcp"
+      "servers": {
+         "context7": {
+             "type": "remote",
+              "url": "https://mcp.context7.com/mcp"
     },
-    "filesystem": {
-      "type": "local",
-      "enabled": false,
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "/home/jim/code/mcp_project"
-      ]
-    },
-    "15-min-mcp": {
-      "type": "local",
-      "enabled": false,
-      "command": [
-        "uv",
-        "run",
-        "--directory",
-        "/home/jim/code/mcp_project/15-min-mcp",
-        "15-min-mcp"
-      ],
-      "cwd": "/home/jim/code/mcp_project/15-min-mcp"
-    },
-    "notes": {
-      "type": "local",
-      "enabled": false,
-      "command": [
-        "uv",
-        "run",
-        "--directory",
-        "/home/jim/code/mcp_project/notes-mcp",
-        "python",
-        "server.py"
-      ],
-      "cwd": "/home/jim/code/mcp_project/notes-mcp"
-    },
-    "gmail": {
-      "type": "local",
-      "enabled": false,
-      "command": [
-        "uv",
-        "run",
-        "--directory",
-        "/home/jim/code/mcp_project/theposch_gmail-mcp",
-        "gmail",
-        "--creds-file-path",
-        "/home/jim/.config/opencode/.gmail-mcp/credentials.json",
-        "--token-path",
-        "/home/jim/.config/opencode/.gmail-mcp/tokens.json"
-      ],
-      "cwd": "/home/jim/code/mcp_project/theposch_gmail-mcp",
-      "timeout": 30000
-    },
-    "youtube": {
-      "type": "local",
-      "enabled": false,
-      "command": [
-        "/home/jim/code/mcp_project/pauling-mcp/.venv/bin/youtube-studio-mcp"
-      ],
-      "cwd": "/home/jim/code/mcp_project/pauling-mcp",
-      "environment": {
-        "YOUTUBE_MCP_CLIENT_SECRET": "/home/jim/code/mcp_project/pauling-mcp/.client_secret.json",
-        "YOUTUBE_MCP_CONFIG_DIR": "/home/jim/code/mcp_project/pauling-mcp/.config/youtube-mcp"
+          "filesystem": {
+          "type": "local",
+          "command": [
+                "npx",
+                "-y",
+                "@modelcontextprotocol/server-filesystem",
+                "/home/jim/code/mcp-project"
+            ]
+          }
+
       }
-    },
-    "huggingface": {
-      "type": "remote",
-      "enabled": false,
-      "url": "https://huggingface.co/mcp",
-      "headers": {
-        "Authorization": "Bearer {env:HF_TOKEN}"
-      },
-      "oauth": false
-    }
   }
+
 }
+//    "15-min-mcp": {
+//      "type": "local",
+//      "enabled": false,
+//      "command": [
+//        "uv",
+//        "run",
+//        "--directory",
+//        "/home/jim/code/mcp-project/15-min-mcp",
+//        "15-min-mcp"
+//      ],
+//      "cwd": "/home/jim/code/mcp-project/15-min-mcp"
+//    },
+//    "notes": {
+//      "type": "local",
+//      "enabled": false,
+//      "command": [
+//        "uv",
+//        "run",
+//        "--directory",
+//        "/home/jim/code/mcp-project/notes-mcp",
+//        "python",
+//        "server.py"
+//      ],
+//      "cwd": "/home/jim/code/mcp-project/notes-mcp"
+//    },
+//    "gmail": {
+//      "type": "local",
+//      "enabled": false,
+//      "command": [
+//        "uv",
+//        "run",
+//        "--directory",
+//        "/home/jim/code/mcp-project/theposch_gmail-mcp",
+//        "gmail",
+//        "--creds-file-path",
+//        "/home/jim/.config/opencode/.gmail-mcp/credentials.json",
+//        "--token-path",
+//        "/home/jim/.config/opencode/.gmail-mcp/tokens.json"
+//      ],
+//      "cwd": "/home/jim/code/mcp-project/theposch_gmail-mcp",
+//      "timeout": 30000
+//    },
+//    "youtube": {
+//      "type": "local",
+//      "enabled": false,
+//      "command": [
+//        "/home/jim/code/mcp-project/pauling-mcp/.venv/bin/youtube-studio-mcp"
+//      ],
+//      "cwd": "/home/jim/code/mcp-project/pauling-mcp",
+//      "environment": {
+//        "YOUTUBE_MCP_CLIENT_SECRET": "/home/jim/code/mcp-project/pauling-mcp/.client_secret.json",
+//        "YOUTUBE_MCP_CONFIG_DIR": "/home/jim/code/mcp-project/pauling-mcp/.config/youtube-mcp"
+//      }
+//    },
+//    "huggingface": {
+//      "type": "remote",
+//      "enabled": false,
+//      "url": "https://huggingface.co/mcp",
+//      "headers": {
+//        "Authorization": "Bearer {env:HF_TOKEN}"
+//      },
+//      "oauth": false
+//    }
+//  }
+//}
