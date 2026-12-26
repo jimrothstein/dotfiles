@@ -25,18 +25,12 @@
           "@modelcontextprotocol/server-filesystem",
           "/home/jim/code/mcp-project"
         ]
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/"
       }
-
     } // servers
-    "github": {
-      "type": "remote",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "enabled": true,
-      "oauth": false,
-      "headers": {
-        "Authorization": "Bearer YOUR_GITHUB_PAT"
-      }
-    } // github
   } // mcp
 }
 //    "15-min-mcp": {
